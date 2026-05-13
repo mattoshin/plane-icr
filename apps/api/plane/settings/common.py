@@ -77,6 +77,12 @@ INSTALLED_APPS = [
 ]
 
 # Middlewares
+# ICR fork: removed django.middleware.clickjacking.XFrameOptionsMiddleware
+# so Django responses do not emit X-Frame-Options: DENY. This matters for
+# any Django-served pages that might end up loaded in the iframe (notably
+# the OAuth flows under /auth/*). The SPA nginx config in
+# apps/web/nginx/nginx.conf is the primary iframe gatekeeper and sets a
+# CSP frame-ancestors directive instead.
 MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",
     "django.middleware.security.SecurityMiddleware",
@@ -85,7 +91,6 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
-    "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "crum.CurrentRequestUserMiddleware",
     "django.middleware.gzip.GZipMiddleware",
     "plane.middleware.request_body_size.RequestBodySizeLimitMiddleware",
